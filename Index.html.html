@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hyrox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hyrox"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0d10"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACOklEQVR4nO3csW0CQRBAUWO5BiChGRdOP24COSD1D+5OZhnpvRhpd1ZfBwS3p/P19gF/+Vy9Ad6XOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIH2tXf7ne0Odl/vj/3bySlOmXvnk2HRGOz7/ngZNvWzhfTNP72PW1GtWPTLt3D7GTb1gyeNzTuxj4tTzTpmXEQdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBWnyb4G4TL/cZxxGTxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcpKkvNV3uj9Vb2GbiW1jzdszLiIMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgLYjj+KU84671+Zg59Zonx5E5J5bxNG7qZV8r+6adW8bTrKlX/ubYOvP0Mp4GTX06X2+r1ubN+bdCEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgfpF6FKPDDCdN0tAAAAAElFTkSuQmCC">
+<style>
+:root{--bg:#fafaf8;--tx:#16181d;--mut:#8a8f98;--ln:#ececea;--ac:#ff5a1f;--ok:#16a06b;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0d10;--tx:#f2f3f5;--mut:#8b9099;--ln:#1f2227}}
+:root[data-theme="dark"]{--bg:#0c0d10;--tx:#f2f3f5;--mut:#8b9099;--ln:#1f2227}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 96px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mut{color:var(--mut);font-size:13px}.top{display:flex;align-items:center;justify-content:space-between}
+.wk{position:relative}.wk h1{font-size:34px;letter-spacing:-.03em;margin:0;line-height:1.1}.wk select{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+.nv button{font-size:24px;width:40px;height:40px;color:var(--mut)}
+.bar{height:3px;background:var(--ln);border-radius:3px;margin:16px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .4s ease}
+.note{font-size:13px;color:var(--ac);margin:8px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:18px 0 22px}
+.days button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:14px;transition:background .2s;font-size:11px;color:var(--mut)}
+.days b{font-size:15px;color:var(--tx);width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-weight:500;transition:all .2s}
+.days .on{background:var(--ln)}.days .dn b{background:var(--ok);color:#fff}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 2px}
+.it{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);align-items:flex-start}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.8px solid var(--mut);margin-top:1px;transition:all .2s;display:grid;place-items:center}
+.ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .2s}
+.d .ck{background:var(--ok);border-color:var(--ok)}.d .ck::after{transform:rotate(45deg) scale(1)}
+.tx{flex:1;min-width:0;transition:color .2s}.d>.tx{color:var(--mut)}
+.hd{display:flex;justify-content:space-between;cursor:pointer}.hd span{color:var(--mut);font-size:13px}
+.dt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}.dt.o{grid-template-rows:1fr}.dt>div{overflow:hidden}
+.ex{padding-top:12px}.ex b{display:block}.ex p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}.ex em{font-style:normal;color:var(--tx)}
+.log{margin-top:26px}.log input,.log textarea{width:100%;font:inherit;color:var(--tx);background:none;border:0;border-bottom:1px solid var(--ln);padding:10px 0;outline:0;border-radius:0;resize:none}.log input:focus,.log textarea:focus{border-color:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:44px;padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 10px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav button{font-size:14px;color:var(--mut);padding:6px 4px;border-bottom:2px solid transparent}nav .on{color:var(--tx);border-color:var(--ac)}
+.big{font-size:56px;letter-spacing:-.04em;font-weight:600}.sec{margin:30px 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.btn{border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-right:8px;font-size:14px}
+main>*{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(4px)}}
+</style></head><body><main id="app"></main>
+<nav><button data-t="t">Train</button><button data-t="p">Progress</button></nav>
+<script>
+
+const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],T0=new Date(2026,10,30);
+const PN=["","Phase 1 · Base","Phase 2 · Build","Phase 3 · Specific I","Phase 4 · Specific II","Peak and taper"];
+const CP={12:"Checkpoint: 5 km run/walk for time (Sat)",24:"Checkpoint: 5 km time trial + squat/deadlift 5RM",36:"Checkpoint: half simulation, record every split",42:"Checkpoint: full simulation at 90% effort",47:"Checkpoint: full simulation at race effort"};
+const ph=w=>w<13?1:w<25?2:w<37?3:w<49?4:5, dl=w=>w<=48&&w%4==0;
+const TF={50:.8,51:.7,52:.6,53:.7,54:.7,55:.6};
+const WU="Warm-up 10 min: easy bike/row 3 min, 90/90 hip switches, glute bridges, bird-dog, leg swings, ramp-up sets";
+const P1={tue:["5×(2 min run / 2 walk)","5×(3 / 2)","4×(5 / 2)","20 min easy run/walk","3×(8 / 2)","2×(12 / 2)","25 min continuous","20 min easy","25 min continuous","30 min easy","30 min easy","20 min easy"],
+thu:["6×(1 min run / 2 walk)","6×(90 s / 90 s)","6×(2 min / 90 s)","4×(1 / 2)","5×(3 min easy-moderate / 2 walk)","5×(3 min / 90 s)","4×(4 / 2)","3×(3 / 2)","5×(4 min moderate / 2 walk)","4×(5 min moderate / 2 easy)","4×(6 min moderate / 2 easy)","3×4 min moderate"],
+sat:["6×(3 min run / 2 walk)","5×(4 / 2)","4×(6 / 2)","25 min run/walk","3×(10 / 2)","2×(15 / 2)","30 min continuous","25 min easy","35 min (~4 km)","40 min (~4.5 km)","45 min (~5 km)","5 km TEST: run/walk for time"]};
+const P2={tue:[35,35,40,30,40,40,45,30,45,45,50,30],
+thu:["3×8 min tempo (RPE 6–7), 2 min rest","4×6 min tempo","5×5 min at RPE 8, 2 min rest","3×5 min tempo","3×10 min tempo","6×800 m RPE 8, 90 s walk","4×1 km RPE 8, 2 min rest","4×5 min tempo","20 min continuous tempo","5×1 km RPE 8, 90 s rest","6×1 km RPE 8, 90 s rest","Easy 20 min"],
+sat:["6 km easy","7 km","8 km","5 km easy","8 km","9 km","10 km","6 km easy","10 km","11 km","12 km","5 km TIME TRIAL (all-out)"]};
+const P4S={37:"Long run 12 km",38:"6-station simulation (3 runs + 3 stations, break, repeat)",39:"Long run 12 km",40:"Deload: 8 km easy",41:"Long run 12–14 km",42:"FULL SIMULATION at 90% effort",43:"Long run 10 km",44:"Deload: 8 km easy",45:"Half simulation",46:"Long run 12 km",47:"FULL SIMULATION at race effort",48:"Deload: 8 km easy",49:"Last hard FULL SIMULATION",50:"Long run 8–10 km",51:"Long run 8 km",52:"Short and sharp: 4×1 km race pace + 2×25 wall balls",53:"Easy 6–8 km",54:"Easy 6–8 km",55:"Easy 5 km + 2×25 m sled",56:"Race week: see plan"};
+const SIM="Full order: 1 km run, SkiErg 1000 m, run, sled push 50 m, run, sled pull 50 m, run, burpee broad jumps 80 m, run, row 1000 m, run, farmers carry 200 m, run, sandbag lunges 100 m, run, wall balls 100.";
+function sl(w){if(w<=12)return w<=4?[60,40]:w<=8?[80,55]:[100,70];if(w<=24)return w<=16?[105,75]:w<=20?[125,90]:[140,100];return[152,103]}
+function plan(w){
+const p=ph(w),i=(w-1)%12,[pu,pl]=sl(w),f=dl(w)?.6:(TF[w]||1);
+const s=(n,r)=>Math.max(2,Math.round(n*f))+"×"+r,alt=w%2?"@A":"@BAL",R=t=>({t:t||"Rest",i:["Rest day. Walk 30–45 min and 10 min mobility (ankle wall drill, couch stretch, thoracic rotations, 90/90, calf stretch)."]});
+if(w==56)return[{t:"Race week · easy",i:["30 min easy + 4×20 s strides"]},{t:"Race week · touch",i:["20 min easy","Sled 2×25 m + 20 wall balls, light"]},{t:"Race week · rest",i:["Rest or 20 min walk"]},{t:"Race week · mobility",i:["20 min easy + mobility"]},{t:"Race week · travel",i:["Rest, travel, early dinner, lay out kit"]},{t:"RACE DAY",i:["Race, or easy shakeout if your race is later in January","Pace: first 3 km 10–15 s/km slower than goal"]},R()];
+let a;
+if(p==1)a=[
+{t:"Lower + Core A",i:[WU,"Back or goblet squat "+s(4,8),"Romanian deadlift "+s(3,10),"Bulgarian split squat "+s(3,"8/leg"),"Leg curl "+s(3,12),"Standing calf raise "+s(3,15),"@A"]},
+{t:"Easy run + Pull + Balance A",i:[WU,"Easy run: "+P1.tue[i],"Lat pulldown or assisted pull-up "+s(3,10),"Seated cable row "+s(3,10),"Face pull "+s(3,15),"@BAL"]},
+{t:"Upper + Ergs",i:[WU,"Bench or dumbbell press "+s(4,8),"Overhead press "+s(3,8),"One-arm DB row "+s(3,"10/side"),"Triceps pushdown + biceps curl "+s(2,12)+" each","SkiErg 5×200 m easy, 60 s rest (hinge hips, finish arms)","Row 4×250 m easy, 60 s rest"]},
+{t:"Intervals + Sled + Core B",i:[WU,"Run intervals: "+P1.thu[i],"Sled push "+s(4,"25 m")+" @ ~"+pu+" kg total","Sled pull "+s(4,"25 m")+" @ ~"+pl+" kg total","Farmers carry "+s(4,"40 m")+" @ 20 kg each hand","@B"]},
+{t:"Full body + Hyrox skills",i:[WU,"Deadlift (trap-bar or conventional) "+s(4,6),"Walking lunges "+s(3,"20 steps"),"Wall balls 6 kg "+s(5,12)+", 60 s rest","Burpee broad jumps "+s(4,6)+", 90 s rest","Sandbag lunges "+s(3,"20 m")+" @ 10 kg",alt]},
+{t:"Long run",i:[WU,"Long run: "+P1.sat[i],"Easy erg finisher: 3×(SkiErg 250 m + row 250 m)"]},R()];
+else if(p==2)a=[
+{t:"Lower + Core A",i:[WU,"Back squat "+s(5,5),"Romanian deadlift "+s(4,8),"Loaded walking lunges "+s(3,"24 steps"),"Hip thrust "+s(3,10),"Seated calf raise "+s(3,15),"@A"]},
+{t:"Easy run + Pull + Balance A",i:[WU,"Zone 2 run "+P2.tue[i]+" min","Weighted or assisted pull-up "+s(4,"6–8"),"Chest-supported row "+s(3,10),"Single-arm cable row "+s(2,"12/side"),"@BAL"]},
+{t:"Upper + Ergs",i:[WU,"Bench press "+s(4,6),"Overhead press "+s(4,6),"DB row "+s(3,"8/side"),"Dips or push-ups "+s(3,10),"SkiErg "+s(4,"500 m")+" RPE 7, 90 s rest","Row "+s(4,"500 m")+" RPE 7, 90 s rest"]},
+{t:"Tempo + Sled + Core B",i:[WU,"Run: "+P2.thu[i],"Sled push "+s(6,"25 m")+" @ ~"+pu+" kg, 60–90 s rest","Sled pull "+s(6,"25 m")+" @ ~"+pl+" kg","Farmers carry "+s(4,"50 m")+" @ 24 kg each hand","@B"]},
+{t:"Full body + Hyrox skills",i:[WU,"Deadlift "+s(4,5),"Front or goblet squat "+s(3,8),"Wall balls 6 kg "+s(6,15)+", 45 s rest","Burpee broad jumps "+s(5,8)+", 60 s rest","Sandbag lunges "+s(4,"25 m")+" @ 20 kg",alt]},
+{t:"Long run + finisher",i:[WU,"Long run: "+P2.sat[i],"Finisher: 3×(SkiErg 500 m + 20 wall balls) at RPE 6–7"]},R()];
+else if(p==3){const k=(w-25)%4,sim=[26,30,34,36].includes(w);a=[
+{t:"Lower + Core A",i:[WU,"Back squat "+s(4,5),"Romanian deadlift "+s(3,8),"Split squat "+s(3,"8/leg"),"Hip thrust "+s(3,8),"@A"]},
+{t:"Easy run + Pull + Balance A",i:[WU,"Zone 2 run 45–55 min","Pull-ups "+s(4,8),"Row "+s(3,10),"@BAL"]},
+{t:"Upper + Ergs",i:[WU,"Bench press "+s(4,5),"Overhead press "+s(3,6),"DB row "+s(3,"8/side"),"SkiErg "+s(2,"1000 m")+" race-pace RPE 7, 3 min rest","Row "+s(2,"1000 m")+" race-pace RPE 7, 3 min rest"]},
+{t:"Compromised running + Core B",i:[WU,"4 rounds, 2 min rest: 1 km run (RPE 7) + "+["sled push 50 m @ 152 kg","sled pull 50 m @ 103 kg","burpee broad jumps 40 m","sandbag lunges 50 m @ 20 kg"][k],"@B"]},
+{t:"Full body + Hyrox skills",i:[WU,"Deadlift "+s(3,5),"Wall balls 6 kg "+s(5,20),"Farmers carry "+s(4,"50 m")+" @ 24 kg each hand","Sandbag lunges "+s(4,"25 m")+" @ 20 kg",alt]},
+{t:sim?"Half simulation":"Long run",i:[WU,sim?"Half simulation: run 1 km, SkiErg 1000 m, run, sled push 50 m, run, sled pull 50 m, run, burpee broad jumps 80 m (race loads)":w%4==0?"Deload: 6–8 km easy":"Long run "+(9+Math.min(3,(w-25)>>2))+" km"]},R()]}
+else a=[
+{t:"Lower + Core A",i:[WU,"Back squat "+s(3,5),"Romanian deadlift "+s(3,8),"Loaded walking lunges "+s(3,"24 steps"),"@A"]},
+{t:"Easy run + Pull + Balance A",i:[WU,"Zone 2 run 45–60 min","Pull-ups "+s(3,8),"Row "+s(3,10),"@BAL"]},
+{t:"Station quality",i:[WU,"SkiErg "+s(4,"1000 m")+" at race pace +10%, 3 min rest","Row "+s(4,"1000 m")+" at race pace +10%, 3 min rest","Wall balls "+s(4,25)+", 60 s rest"]},
+{t:"Race-pace intervals + Sled + Core B",i:[WU,"Run "+s(6,"1 km")+" at race pace (RPE 7–8), 90 s rest","Sled push "+s(4,"50 m")+" @ 152 kg, 90 s rest","Sled pull "+s(4,"50 m")+" @ 103 kg, 90 s rest","@B"]},
+{t:"Hyrox skills (race load)",i:[WU,"Farmers carry "+s(4,"50 m")+" @ 24 kg each hand","Sandbag lunges "+s(3,"50 m")+" @ 20 kg","Burpee broad jumps "+s(4,"20 m"),"Wall balls "+s(5,20),"@BAL"]},
+{t:/SIM/i.test(P4S[w])?"Simulation":"Long run",i:[WU,P4S[w],/SIM|simulation/i.test(P4S[w])?SIM:""].filter(Boolean)}
+,R()];
+return a}
+const X={A:{n:"Core A",d:"Trunk stiffness: holds your spine steady while you run, push the sled and throw wall balls. Rest 45 s between sets. Phase 2: 4 sets or +5–10 s. Phases 3–4: add load, keep form.",e:[
+{n:"Dead bug",rx:"3 × 10 per side",how:"Lie on your back, hips and knees at 90°, arms straight up over shoulders. Press lower back into the floor. Exhale and lower the opposite arm and leg toward the floor over 3 s without arching, pause 1 s, return, alternate.",cue:"Ribs down, lower back flat, move slowly.",easy:"Move legs only, or tap heels to the floor.",hard:"Hold 2–3 kg in hands or ankle weights, 5 s lowering."},
+{n:"Plank",rx:"3 × 40 s",how:"Forearms under shoulders, body in one straight line from head to heels. Squeeze glutes, tuck the pelvis slightly, push the floor away, breathe steadily.",cue:"No sagging hips, no raised hips.",easy:"On knees or hands on a bench.",hard:"Add 5 s each block up to 60 s, then plate on back."},
+{n:"Pallof press",rx:"3 × 12 per side",how:"Cable or band at chest height, stand side-on, feet hip-width. Hold the handle at your chest. Press straight out for 2 s, hold 2 s, return 2 s. Do not let the cable twist you.",cue:"Hips and shoulders stay square.",easy:"Lighter load, shorter hold.",hard:"Heavier, split stance, 5 s hold."}]},
+BAL:{n:"Balance A",d:"Single-leg control for hips, glutes and ankles. Protects knees and ankles in long runs, lunges and carries. Rest 30–45 s between sets. Stay near a rack for safety.",e:[
+{n:"Single-leg RDL",rx:"3 × 8 per side",how:"Stand on one leg with a soft knee. Hinge at the hip, free leg reaching back as a counterweight, back flat, dumbbell in the hand opposite the standing leg down to mid-shin. Return by squeezing the glute.",cue:"Hips stay square to the floor; do not twist.",easy:"Bodyweight, fingertips on a rack.",hard:"Dumbbell 4–8 kg, later 10–16 kg."},
+{n:"Single-leg stand, eyes closed",rx:"3 × 30 s per leg",how:"Stand on one leg, knee slightly bent, hands on hips. Settle for 10 s with eyes open, then close them. Keep the foot flat and grip the floor with your toes.",cue:"Small ankle adjustments are normal.",easy:"Eyes open, looking at a fixed point.",hard:"Stand on a foam pad, or turn your head left and right."},
+{n:"Lateral band walk",rx:"3 × 15 steps each way",how:"Mini band above the knees. Sit into a quarter squat, toes forward. Step sideways 15 steps, then 15 steps back, keeping constant band tension.",cue:"Knees push out; no hip sway.",easy:"Band at the thighs.",hard:"Band at the ankles or a thicker band."}]},
+B:{n:"Core B",d:"Side and carry strength for farmers carries, lunges and burpee broad jumps. Done on Thursdays after sleds. Rest 45 s between sets.",e:[
+{n:"Side plank",rx:"3 × 30 s per side",how:"Forearm under the shoulder, feet stacked or staggered. Lift hips so ear, shoulder, hip and ankle form one line. Top arm on the hip or reaching up.",cue:"Do not roll forward or let hips sag.",easy:"Bottom knee down.",hard:"10 hip dips, top leg lifted, or 45 s."},
+{n:"Suitcase carry",rx:"3 × 30 m per hand",how:"Hold one heavy dumbbell or kettlebell (start 16–20 kg) at your side. Stand tall, shoulders level, ribs over hips. Walk slowly 30 m without leaning toward the weight, switch hands, repeat.",cue:"Resist the lean; do not shrug.",easy:"12 kg.",hard:"24–32 kg."},
+{n:"Hollow hold",rx:"3 × 25 s",how:"Lie on your back, press lower back into the floor, arms overhead. Lift shoulders and straight legs 15–20 cm off the floor. Lower legs = harder.",cue:"If the lower back arches, bend the knees (tuck hollow).",easy:"Tuck hollow, arms by sides.",hard:"Build to 40 s, add a light plate overhead."}]}};
+const LBL={A:"Core A",BAL:"Balance A",B:"Core B"};
+
+let W=1,Dy=0,tab="t",st={done:{},wt:{},nt:{}},op={};
+{const n=Math.floor((Date.now()-T0)/6048e5)+1;if(n>=1){W=Math.min(n,56);Dy=(new Date().getDay()+6)%7}}
+try{const l=JSON.parse(localStorage.getItem("hx")||"null");if(l)st=Object.assign(st,l)}catch(e){}
+const save=()=>{try{localStorage.setItem("hx",JSON.stringify(st))}catch(e){}};
+const dt=(w,d)=>new Date(2026,10,30+(w-1)*7+d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const dc=(w,j)=>{const p=plan(w)[j];return[p.i.filter((_,k)=>st.done["w"+w+"d"+j+":"+k]).length,p.i.length]};
+const cnt=w=>{let a=0,b=0;for(let j=0;j<7;j++){const[x,y]=dc(w,j);a+=x;b+=y}return[a,b]};
+const $=s=>document.querySelector(s);
+function upd(){const[c,t]=cnt(W);$("#pb").style.width=(t?100*c/t:0)+"%";$("#pc").textContent=c+" of "+t+" done";document.querySelectorAll(".days button").forEach((b,j)=>{const[x,y]=dc(W,j);b.classList.toggle("dn",x==y)})}
+function render(){const app=$("#app");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+if(tab=="p"){let tot=0,dn=0,rows="";for(let p=1;p<=5;p++){let a=0,b=0;for(let w=1;w<=56;w++)if(ph(w)==p){const[c,t]=cnt(w);a+=c;b+=t}tot+=b;dn+=a;rows+=`<p class=mut style="margin:14px 0 4px">${PN[p]} · ${a}/${b}</p><div class=bar style="margin:0"><i style="width:${b?100*a/b:0}%"></i></div>`}
+const pts=Object.keys(st.wt).map(Number).sort((a,b)=>a-b).map(w=>[w,+st.wt[w]]).filter(x=>x[1]>0);let sv="";
+if(pts.length>1){const lo=Math.min(...pts.map(x=>x[1]))-1,hi=Math.max(...pts.map(x=>x[1]))+1;sv=`<svg viewBox="0 0 300 90" width="100%"><polyline fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" points="${pts.map(x=>(x[0]*300/56).toFixed(1)+","+(85-80*(x[1]-lo)/(hi-lo)).toFixed(1)).join(" ")}"/></svg><p class=mut>${lo+1} to ${hi-1} kg. Target 82–85 kg by Phase 4.</p>`}else sv="<p class=mut>Log your weight each week to see the trend.</p>";
+app.innerHTML=`<div class=big>${tot?Math.round(100*dn/tot):0}%</div><div class=mut>of the plan completed</div>${rows}<div class=sec>Weight</div>${sv}<div class=sec>Checkpoints</div>${Object.keys(CP).map(w=>`<p style="margin:8px 0"><b style="font-weight:500">Week ${w}</b> <span class=mut>${CP[w].replace("Checkpoint: ","")}${st.nt[w]?" · notes saved":""}</span></p>`).join("")}<div class=sec>Backup</div><p class=mut>Your data lives on this device. Copy a backup now and then.</p><button class=btn data-a=cp>Copy backup</button><button class=btn data-a=rs>Restore</button>`;return}
+const dd=plan(W)[Dy],p=ph(W);
+let h=`<div class=top><div class=wk><h1>Week ${W}</h1><select id=ws>${Array.from({length:56},(_,i)=>`<option value=${i+1} ${i+1==W?"selected":""}>Week ${i+1} · ${dt(i+1,0)}</option>`).join("")}</select></div><div class=nv><button data-a=pw>‹</button><button data-a=nw>›</button></div></div>
+<div class=mut>${PN[p]} · ${dt(W,0)} to ${dt(W,6)}</div><div class=bar><i id=pb></i></div><div class=mut id=pc></div>`;
+if(dl(W))h+=`<div class=note>Deload week. Sets cut by about 40%, keep the weights.</div>`;
+if(TF[W])h+=`<div class=note>Taper. Volume down about ${Math.round((1-TF[W])*100)}%, keep some intensity.</div>`;
+if(CP[W])h+=`<div class=note>${CP[W]}</div>`;
+h+=`<div class=days>${DN.map((n,j)=>`<button data-d=${j} class="${j==Dy?"on":""}">${n[0]}<b>${new Date(2026,10,30+(W-1)*7+j).getDate()}</b></button>`).join("")}</div><h2>${dd.t}</h2><div class=mut>${DN[Dy]} ${dt(W,Dy)}</div>`;
+dd.i.forEach((x,k)=>{const key="w"+W+"d"+Dy+":"+k,on=st.done[key],m=x[0]=="@"?x.slice(1):null,ok=m+W;
+h+=`<div class="it ${on?"d":""}"><button class=ck data-k="${key}" aria-label=done></button><div class=tx>`+(m?`<div class=hd data-x="${m}"><span style="color:var(--tx);font-size:16px">${X[m].n}</span><span>10 min · tap for details</span></div><div class="dt ${op[m]?"o":""}"><div>${X[m].e.map(e=>`<div class=ex><b>${e.n} · ${e.rx}</b><p>${e.how}</p><p><em>Cue:</em> ${e.cue}</p><p><em>Easier:</em> ${e.easy}</p><p><em>Harder:</em> ${e.hard}</p></div>`).join("")}</div></div>`:x)+`</div></div>`});
+h+=`<div class=log><input type=number id=wt step=0.1 inputmode=decimal placeholder="Body weight this week (kg)" value="${st.wt[W]||""}"><textarea id=nt rows=2 placeholder="Notes: times, loads, how it felt">${(st.nt[W]||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></div>`;
+app.innerHTML=h;upd()}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.hd");if(!b)return;const D=b.dataset;
+if(D.t){tab=D.t;render()}else if(D.d){Dy=+D.d;render()}else if(D.a=="pw"&&W>1){W--;render()}else if(D.a=="nw"&&W<56){W++;render()}
+else if(D.k){const p=b.parentElement,on=p.classList.toggle("d");if(on)st.done[D.k]=1;else delete st.done[D.k];save();upd();if(navigator.vibrate)navigator.vibrate(8)}
+else if(D.x){op[D.x]=!op[D.x];b.nextElementSibling.classList.toggle("o",op[D.x])}
+else if(D.a=="cp"){const s=JSON.stringify(st);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>alert("Backup copied. Paste it into Notes to keep it.")).catch(()=>prompt("Copy this backup:",s))}
+else if(D.a=="rs"){const s=prompt("Paste your backup:");if(s)try{st=Object.assign({done:{},wt:{},nt:{}},JSON.parse(s));save();render()}catch(x){alert("That backup could not be read.")}}});
+document.addEventListener("change",e=>{const x=e.target;if(x.id=="ws"){W=+x.value;render()}else if(x.id=="wt"){if(x.value)st.wt[W]=x.value;else delete st.wt[W];save()}});
+document.addEventListener("input",e=>{if(e.target.id=="nt"){st.nt[W]=e.target.value;save()}});
+render();
+</script></body></html>
